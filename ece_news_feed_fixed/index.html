@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECE//DAILY — Signal Brief</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <div class="wordmark" style="align-items: center;">
+      <svg class="logo" viewBox="0 0 64 64" fill="none" role="img" aria-label="ECE Daily logo">
+        <rect class="logo__body" x="14" y="14" width="36" height="36" rx="7" fill="#0F1D2E" stroke="#33E1D6" stroke-width="2.5"/>
+        <path class="logo__pins" d="M24 14V6M32 14V6M40 14V6M24 50v8M32 50v8M40 50v8M14 24H6M14 32H6M14 40H6M50 24h8M50 32h8M50 40h8" stroke="#33E1D6" stroke-width="2.5" stroke-linecap="round"/>
+        <path class="logo__wave" d="M18.5 33C21 24.5 26 24.5 28 33S35 41.5 37 33V25H42V41H46" stroke="#FFB238" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle class="logo__dot" cx="46" cy="41" r="2.2" fill="#33E1D6"/>
+      </svg>
+      <span class="wordmark__text">ECE<span class="wordmark__slash">//</span>DAILY</span>
+    </div>
+    <nav class="ticker" aria-label="Categories">
+      <button class="ticker__item is-active" data-cat="ALL">ALL</button>
+      <button class="ticker__item" data-cat="SEMI">SEMICONDUCTORS</button>
+      <button class="ticker__item" data-cat="VLSI">VLSI</button>
+      <button class="ticker__item" data-cat="POWER">POWER</button>
+      <button class="ticker__item" data-cat="RF">RF / WIRELESS</button>
+      <button class="ticker__item" data-cat="EMBED">EMBEDDED</button>
+      <button class="ticker__item" data-cat="DSP">SIGNAL PROC</button>
+    </nav>
+    <div class="readout">
+      <span class="readout__label">LOCAL TIME</span>
+      <span class="readout__value" id="clock">--:--:--</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="scope" aria-labelledby="brief-heading">
+    <div class="scope__grid" aria-hidden="true"></div>
+    <svg class="scope__trace" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+      <path id="traceB" d="" fill="none" stroke="var(--amber)" stroke-width="1.5" opacity="0.35" vector-effect="non-scaling-stroke"/>
+      <path id="traceA" d="" fill="none" stroke="var(--trace)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <circle id="scanDot" r="3.5" cx="0" cy="60" fill="var(--amber)"/>
+    </svg>
+    <div class="scope__content">
+      <p class="eyebrow" id="brief-date">AWAITING SIGNAL LOCK…</p>
+      <h1 id="brief-heading">Today's Signal Brief</h1>
+      <p class="scope__summary" id="briefText" style="font-style: italic; min-height: 50px;">
+        Warming up the vacuum tubes and fetching the latest signals...
+      </p>
+      <div class="scope__meta">
+        <span id="briefSourceCount">— sources</span>
+        <span class="dot">•</span>
+        <span id="briefStoryCount">— stories analyzed</span>
+        <span class="dot">•</span>
+        <span>Auto-Curated Client-Side Feed</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="feed" aria-label="News feed">
+    <div class="feed__header">
+      <h2>Latest Signals</h2>
+      <button id="refreshBtn" class="refresh-btn" title="Re-fetch now">↻ Refresh</button>
+    </div>
+    <div class="feed__grid" id="feedGrid">
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <p>Sources: IEEE Spectrum · EE Times · Semiconductor Engineering. RSS parsing powered by pure client-side JavaScript.</p>
+    <p class="footer__credit">Built for daily ECE reading. Standard Reader Interface. Cyberpunk Glitch &amp; Anime.js Enhanced.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
